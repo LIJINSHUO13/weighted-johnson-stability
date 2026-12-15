@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{17496C}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Jinshuo Li},
+pdftitle={Sharp quadratic stability for product-weighted Johnson graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathcal E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\usepackage{booktabs,pgfplots}
+\pgfplotsset{compat=1.17}
+\raggedbottom
+\widowpenalty=7000
+\clubpenalty=7000
+\setlength{\parindent}{1.2em}
+\begin{document}
+\begin{center}
+{\small\scshape Discussion draft \quad $\cdot$ \quad 15 December 2026}\par
+\vspace{13pt}
+{\LARGE\bfseries Sharp quadratic stability for\\[3pt] product-weighted Johnson graphs}\par
+\vspace{10pt}{\large Jinshuo Li}
+\end{center}
+\begin{abstract}
+Assign weight $\lambda_i\lambda_j$ to the exchange of sites $i,j$ in a
+Johnson graph, with nonnegative site weights of unit Euclidean norm.
+We give a sum-of-squares proof of the sharp spectral bound asked for by
+Nienhaus. We then determine the best global quadratic growth constant
+and all extremizers. At most three support sizes need be tested. The proof
+uses a product trial vector and a convexity argument on the last interval
+of possible $\ell^1$ norms. We also compute the local growth coefficient
+and the dimension-dependent constant for the real-form estimate in
+Broder et al., Remark 4.7.
+\end{abstract}
+
+\section{The sharp global constant}
+Let $1\le k<n$, $[n]=\{1,\dots,n\}$ and $\V=\{I\subseteq[n]:|I|=k\}$.
+For $\lambda\in[0,\infty)^n$ with $\norm{\lambda}_2=1$, set
+\[
+ (L_\lambda u)_I=\sum_{i\in I,\ j\notin I}\lambda_i\lambda_j u_{I-i+j},
+ \qquad I-i+j=(I\setminus\{i\})\cup\{j\}.
+\]
+This symmetric matrix has zero diagonal. Denote its largest eigenvalue
+by $\rho(\lambda)$. Put
+\[
+ m=\min(k,n-k),\quad M=\frac{m(n-m)}n,\quad
+ e=n^{-1/2}\one,\quad S=\sum_i\lambda_i.
+\]
+Taking complements preserves every exchange, so we can work on $m$-sets.
+A vector uniform on $s$ sites has $s$ entries $1/\sqrt s$ and all others zero.
+
+\begin{theorem}\label{main}
+The unique maximizer is $e$, with $\rho(e)=M$. The largest $C$ such that
+\[
+ M-\rho(\lambda)\ge C\norm{\lambda-e}_2^2
+\]
+for all admissible weights is
+\begin{equation}\label{best}
+ C_*=\min_{s\in\mathcal S}\frac{M-R_s}{2(1-\sqrt{s/n})},\qquad
+ \mathcal S=\{1,2,n-1\}\cap[1,n-1],
+\end{equation}
+where $R_1=0$, $R_2=1/2$ (if $n>2$), and
+$R_{n-1}=m(n-1-m)/(n-1)$. These prescriptions agree for repeated
+indices. Besides $e$, equality holds exactly at vectors uniform on a
+minimizing number of sites.
+\end{theorem}
+\section{The unpenalized problem}
+We first answer Question 2 of Nienhaus \cite{MO}. Take a real unit vector
+$u$ indexed by the $m$-sets. Write $\E$ for the triples $(I,i,j)$ with
+$i\in I$, $j\notin I$ and put $J=I-i+j$ inside each summand. Set
+\[
+ R=\langle u,L_\lambda u\rangle,\qquad
+ P=\sum_I u_I^2\sum_{i\in I}\lambda_i^2 .
+\]
+Each edge occurs twice. Reversing it sends $(I,i,j)$ to $(J,j,i)$.
+Expansion and counting the partners of each index give
+\begin{align*}
+ A&=\tfrac12\sum_{\E}(\lambda_i u_I-\lambda_j u_J)^2=(n-m)P-R,\\
+ B&=\tfrac12\sum_{\E}(\lambda_j u_I-\lambda_i u_J)^2=m(1-P)-R.
+\end{align*}
+Eliminating $P$ yields the exact identity
+\begin{equation}\label{gap}
+ M-R=\frac mn A+\frac{n-m}n B .
+\end{equation}
+If $R=M$, fix $I$ with $u_I\ne0$. Both squares vanish for each
+$i\in I$, $j\notin I$. Thus $(\lambda_i^2-\lambda_j^2)u_I=0$ across
+the entire cut. Nonnegativity and normalization give $\lambda=e$.
+Conversely, at $e$ every row sums to $M$. The top eigenvectors are
+constant by connectedness.
+
+\subsection*{Relation to a hard-core boson bound}
+The extremal value also follows from Tennie, Vedral and Schilling
+\cite[Theorem 1]{TVS}. On the orthonormal subset basis let
+$b_i e_I=e_{I\setminus\{i\}}$ for $i\in I$, and zero otherwise.
+For $T=\sum_i\lambda_i b_i$, the diagonal of $T^*T$ on $m$-sets has
+entries $\sum_{i\in I}\lambda_i^2$ and its off-diagonal part is $L_\lambda$.
+Their theorem applied to $u$ and to its complement gives, respectively,
+\[
+ R+P\le\frac{m(n-m+1)}n,\qquad
+ R+1-P\le\frac{(n-m)(m+1)}n .
+\]
+Adding recovers $R\le M$. Thus the value alone follows from a known result.
+
+\subsection*{Why the support size matters}
+Since $\norm{\lambda-e}_2^2=2(1-S/\sqrt n)$, finding $C_*$ amounts to
+finding the smallest slope $(M-\rho)/(\sqrt n-S)$ and multiplying by
+$\sqrt n/2$. Uniform weights on $s$ sites split the graph according to
+the frozen subset outside the support. With $j$ occupied active sites,
+the block has row sum $j(s-j)/s$. Thus $R_s$ in \eqref{best} is attained
+by taking $j=1$ at $s=1,2$ and $j=m$ at $s=n-1$.
+In the last case $j=m-1$ is also feasible but gives no larger value,
+since $n\ge2m$. It remains to exclude
+smaller slopes at nonuniform weights.
+\section{Bounds in terms of the sum of the weights}
+For each pair of sites the operator exchanging them, and acting as zero
+when they have the same occupancy, has norm one. Summing the norms gives
+$\rho\le(S^2-1)/2$. Also, every row sum is $z(S-z)$ where
+$z=\sum_{i\in I}\lambda_i$. Hence
+\begin{equation}\label{small}
+ \rho\le\min\{(S^2-1)/2,\ S^2/4\}.
+\end{equation}
+These bounds meet at $S=\sqrt2$. Equality there forces exactly two
+positive sites. Indeed, a maximizing unit vector must have Rayleigh
+quotient one for every exchange of positive sites. Each nonzero coordinate
+must therefore split every such pair across its cut, impossible for three
+sites. Two positive weights with $S=\sqrt2$ are equal.
+
+\begin{lemma}\label{trial}
+For $t\ge0$ set $h_t(x)=(\sqrt{t^2+4x^2}-t)/2$. Then
+\begin{equation}\label{trialbound}
+ 2\sqrt{\rho(\lambda)}\le mt+\sum_i h_t(\lambda_i).
+\end{equation}
+In particular, for $S^2\ge2m$,
+\begin{equation}\label{medium}
+ \rho(\lambda)\le F(S),\qquad F(S)=m-\frac{m^2}{S^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take positive weights and set $f_i=h_t(\lambda_i)/\lambda_i$.
+Since $h_t(x)(h_t(x)+t)=x^2$, the positive trial vector
+$v_I=\prod_{i\in I}f_i$ satisfies
+\[
+ \frac{(L_\lambda v)_I}{v_I}
+ =\left(mt+\sum_{i\in I}h_t(\lambda_i)\right)
+   \left(\sum_{j\notin I}h_t(\lambda_j)\right).
+\]
+The factors have fixed sum. Bounding the product by one quarter of its
+squared sum and using the row sums after diagonal similarity proves
+\eqref{trialbound}. Continuity handles zero weights.
+
+For $t>0$ the function $h_t(x)/x$ is strictly concave on $x>0$.
+Its derivative is $2t/[D(D+t)]$, where $D=\sqrt{t^2+4x^2}$.
+Jensen's inequality with probabilities $\lambda_i/S$ and mean $1/S$
+therefore gives
+\[
+ \sum_i h_t(\lambda_i)\le S^2 h_t(1/S).
+\]
+The bound also holds at $t=0$. For $S^2\ge2m$ substitute
+$t=(S^2-2m)/(S\sqrt{m(S^2-m)})$ into \eqref{trialbound}.
+The resulting right side is $2\sqrt{F(S)}$. If $S^2>2m$, equality
+requires all positive weights to coincide.
+\end{proof}
+The function $F$ is strictly concave. Its secant slope ending at $\sqrt n$
+is therefore smallest near $\sqrt n$. The next two steps sharpen the
+bound precisely on the interval $\sqrt{n-1}<S<\sqrt n$.
+\section{The last interval}
+Suppose $n>2m$ and write $l=n-1$. For $\sqrt l<S<\sqrt n$, let
+$x>y>0$ be determined by $lx+y=S$ and $lx^2+y^2=1$.
+These equations have a unique such solution, with
+$x=(S+\sqrt{(n-S^2)/l})/n$ and $y=S-lx$.
+
+\begin{lemma}\label{shape}
+For every $t\ge0$ and every feasible vector of sum $S$,
+\[
+ \sum_i h_t(\lambda_i)\le l h_t(x)+h_t(y).
+\]
+\end{lemma}
+\begin{proof}
+The case $t=0$ is immediate. For $t>0$, a maximizer exists by compactness.
+All coordinates are positive by Cauchy--Schwarz since $S>\sqrt{n-1}$.
+The gradients of the two constraints are independent since $S<\sqrt n$.
+Each coordinate $z$ therefore satisfies $h_t'(z)=\alpha+\beta z$.
+Now $h_t''(z)=2t^2/(t^2+4z^2)^{3/2}$ is strictly decreasing for $z>0$.
+Thus $h_t'$ is strictly concave, and there are exactly two distinct
+coordinate values $u<v$. The secant slope $\beta$ is strictly below
+$h_t''(u)$. If $u$ occurred twice, the difference of the corresponding
+coordinate vectors would be tangent to both constraints. The Lagrangian
+Hessian on that direction gives $2(h_t''(u)-\beta)>0$, contradicting the
+second-order necessary condition for a maximum. Thus $u=y$ and $v=x$.
+\end{proof}
+
+\begin{lemma}\label{chord}
+On $[\sqrt l,\sqrt n]$, $\rho(\lambda)$ is bounded above by the line
+joining $(\sqrt l,F(\sqrt l))$ and $(\sqrt n,M)$, strictly in the interior.
+\end{lemma}
+\begin{proof}
+For an interior point choose $t>0$ so that
+\[
+ a=\tfrac12(1-t/\sqrt{t^2+4x^2}),\qquad
+ b=\tfrac12(1-t/\sqrt{t^2+4y^2}),\qquad la+b=m .
+\]
+The left side of the last equation decreases continuously from $n/2$
+to zero. Put $g(z)=\sqrt{z(1-z)}$. Direct substitution gives
+\[
+ h_t(x)+ta=2xg(a),\qquad xg'(a)=t/2,
+\]
+and the analogous identities for $y,b$. By Lemmas~\ref{trial} and
+\ref{shape},
+\[
+ \sqrt{\rho(\lambda)}\le T(S):=lxg(a)+yg(b).
+\]
+We show that $T$ is positive, increasing and strictly convex.
+As $S$ runs from $\sqrt l$ to $\sqrt n$, $y/x$ increases from zero to one.
+Since $y/x=g'(a)/g'(b)$, $a=(m-b)/l$ and $g'$ is positive and strictly
+decreasing on $(0,1/2)$, $b$ increases from zero to $m/n$.
+Differentiating $T$, the terms involving $\dd a,\dd b$ cancel because
+$la+b=m$ and $xg'(a)=yg'(b)$. Using $lx\,\dd x+y\,\dd y=0$ gives
+\[
+ T'(S)=\frac{g(b)-(y/x)g(a)}{1-y/x}.
+\]
+Write $1-2a=\cos A$, $1-2b=\cos B$, so $0<B<A<\pi/2$.
+Then $y/x=\tan B/\tan A$, and
+\[
+ T'(S)=\frac{\sin A\sin B}{2}
+ \frac{\cos B-\cos A}{\sin(A-B)}
+ =\frac{\sin A\sin B}{2}
+ \frac{\sin((A+B)/2)}{\cos((A-B)/2)}.
+\]
+Here $A'=\dd A/\dd B=-\sin B/(l\sin A)$. Taking a logarithmic
+derivative yields
+\[
+ \frac{\dd}{\dd B}\log T'(S)=
+ \cot B+A'\cot A+\frac{\cos A+A'\cos B}{\sin A+\sin B}.
+\]
+Since $|A'|\le1/l$, the second term is at least $-\cot B/l$ and
+the last is at least $-\cot B/(2l)$. Thus the derivative is positive
+for $l\ge2$. This proves the claimed convexity, since $B$ increases with $S$.
+
+At the endpoints the limits of $T^2$ are $l g(m/l)^2=F(\sqrt l)$ and
+$n g(m/n)^2=M$. Strict convexity of $T^2$ puts its interior values
+strictly below the stated chord. The endpoint bounds follow from
+\eqref{medium}.
+\end{proof}
+\subsection*{Completion of the proof of Theorem~\ref{main}}
+Let $c=2C_*/\sqrt n$ and $H(S)=M-c(\sqrt n-S)$. We must prove
+$\rho\le H(S)$. By construction the line dominates the listed endpoint
+values, and passes through $(\sqrt n,M)$.
+
+If $n>2m$, Lemma~\ref{chord} handles the last interval. On
+$[\sqrt{2m},\sqrt{n-1}]$ the secant slopes of the strictly concave
+function $F$ ending at $\sqrt n$ are at least the slope of the last
+chord, which is at least $c$. Thus $F\le H$ there, strictly to the left
+of $\sqrt{n-1}$. If $n=2m$, the point $\sqrt{2m}$ is already $\sqrt n$.
+
+On $[1,\sqrt2]$ and $[\sqrt2,\sqrt{2m}]$ use the respective strictly
+convex quadratics in \eqref{small}. Each lies below $H$ at both endpoints,
+hence strictly below it in the interior. For $n=2$ the right endpoint
+$\sqrt2$ is the uniform point. At $S=1$ only singletons occur, and at
+$S=\sqrt2$ the equality argument following \eqref{small} applies.
+At $S=\sqrt{n-1}>\sqrt{2m}$ use strict Jensen equality in
+Lemma~\ref{trial}. When $n-1=2m>2$, this endpoint requires a separate check.
+At this endpoint, equality requires $\rho=S^2/4$. Freeze all zero sites
+in a block attaining $\rho$. Its active exchange graph is connected,
+and since $\rho>0$ the occupied active count lies strictly between zero
+and the support size. A positive top eigenvector paired with the all-ones
+vector shows that every row sum equals $S^2/4$. Consequently each occupied
+active subset has weight sum $S/2$. Exchanging any two active sites
+shows that their weights agree. The support size is then $S^2=n-1$.
+This proves the equality classification. Each minimizing support attains
+the ratio, so the constant is sharp. \hfill$\square$
+
+\section{The local growth coefficient}
+The curvature at the maximizer gives a different constant.
+\begin{theorem}\label{local}
+As $\lambda\to e$ on the unit sphere,
+\[
+ M-\rho(\lambda)=\frac{4M^2}{n-1}\norm{\lambda-e}_2^2
+                 +O(\norm{\lambda-e}_2^3).
+\]
+\end{theorem}
+\begin{proof}
+Take $v\perp e$ of unit norm and $\lambda(t)=e\cos t+v\sin t$.
+Write $L(t)=L_{\lambda(t)}$, $N=\binom nm$, and $u=N^{-1/2}\one$.
+The eigenvalue $M$ is simple. Differentiate the normalized top eigenpair
+at zero. The first variation $w=L'(0)u$ has entries
+\[
+ w_I=\frac{n-2m}{\sqrt{nN}}\sum_{i\in I}v_i.
+\]
+Their sum is zero, so $\rho'(0)=0$. Each exchange removes one term and
+adds another. Summing those changes over a row gives
+$L(0)w=(M-1)w$. Hence the derivative of the normalized eigenvector is
+$w$, by the differentiated eigenvalue equation on $u^\perp$.
+
+For a uniformly random $m$-set $I$, the probabilities of including one
+or two specified distinct sites are $m/n$ and $m(m-1)/(n(n-1))$.
+Expanding the square using $\sum v_i=0$ yields
+\[
+ \norm{w}^2=\frac{(n-2m)^2}{n}\frac{M}{n-1}.
+\]
+The same count gives $u^\mathsf{T} L(t)u=M(n\cos^2 t-1)/(n-1)$.
+Differentiating the eigenvalue twice now yields
+\[
+ -\tfrac12\rho''(0)=\frac{Mn}{n-1}-\norm w^2=\frac{4M^2}{n-1}.
+\]
+The simple root of the characteristic polynomial varies analytically
+near $e$, so the remainder is uniform in $v$. Finally
+$\norm{\lambda(t)-e}^2=2(1-\cos t)$.
+\end{proof}
+For example, at $(n,k)=(6,2)$ the global constant is
+$2(1+\sqrt{5/6})/5$ (five active sites), while the local one is $64/45$. At $(6,3)$ and $(16,8)$ the minimizing supports have size two and one, respectively.
+\section{An application to real forms}
+We use the conventions of Broder et al.\ \cite[Propositions 4.3--4.6]{B}.
+Let $V$ have complex dimension $N$, $0\le p,q\le N$, and let $\psi$ be
+a real form of type $(p,q)+(q,p)$, with a single type when $p=q$.
+For $S\in\operatorname{Sym}^2 V^{1,0}$ use the action in \cite[Proposition 4.4]{B}.
+Here $S$ denotes a tensor, unrelated to the weight sum above.
+
+\begin{theorem}\label{forms}
+Put $r_0=\max(0,p+q-N)$, $a_0=p-r_0$, $b_0=q-r_0$.
+The least constant $K$ in $|S\psi|^2\le K|S|^2|\psi|^2$ is
+\[
+ K=\begin{cases}
+ \displaystyle\frac12+\frac{a_0 b_0}{a_0+b_0},&a_0+b_0>0,\\
+ 0,&a_0+b_0=0.
+ \end{cases}
+\]
+In particular, for $0<p+q\le N$ this gives the value proposed in
+\cite[Remark 4.7]{B}.
+\end{theorem}
+\begin{proof}
+Normalize $|S|=1$ and take the unitary frame in which
+$S=\sum_i\lambda_i Z_i\otimes Z_i$ with nonnegative coefficients of
+unit Euclidean norm. Order the normalized exterior basis by site, putting
+the unbarred index first at a repeated site as in \cite[Remark 4.5]{B}.
+The action replaces an unbarred index $i$ by its barred counterpart
+with coefficient $-\lambda_i$. A repeated site contributes zero by
+alternation. At a singly occupied site this replacement preserves the
+order, so there is no further sign.
+
+For a basis element with unbarred and barred sets $I,J$, fix the double
+sites $C=I\cap J$ and single sites $D=I\triangle J$. The action preserves
+both sets, so different blocks have orthogonal images. Write
+$r=|C|$, $a=p-r$, $b=q-r$, $d=a+b$. Within type $(p,q)$ the free
+index is $H=I\setminus J$, an $a$-subset of $D$. On the subset basis set
+\[
+ T e_H=\sum_{i\in H}\lambda_i e_{H\setminus\{i\}},\qquad
+ t=\sum_{i\in D}\lambda_i^2 .
+\]
+The action is $-T$. Conjugation takes $H$ to $D\setminus H$ with the
+common sign $(-1)^r$ from the double sites. Thus on conjugating the
+input and then identifying complementary output indices the action
+becomes $-T^*$ on conjugated coefficients, up to a common sign.
+
+Let $w$ be the coefficient vector on the $a$-subsets. If $a\ne b$,
+the two output types are orthogonal, so the squared norm ratio in the
+real block is
+\begin{equation}\label{block}
+ \frac{\norm{Tw}^2+\norm{T^*w}^2}{2\norm{w}^2}
+ =\frac t2+\frac{\langle w,L_{\lambda|_D}w\rangle}{\norm w^2}.
+\end{equation}
+Indeed, $T^*T$ and $TT^*$ have complementary diagonal sums and the
+same exchange entries $\lambda_i\lambda_j$. If $a=b$, reality gives
+$w_{D\setminus H}=(-1)^r\overline{w_H}$ and hence
+$\norm{Tw}=\norm{T^*w}$. Formula \eqref{block} therefore also holds
+for this single type.
+
+For $d=0$ the action vanishes. Otherwise, normalizing the restricted
+weights in \eqref{block} and applying Theorem~\ref{main} gives
+\[
+ \frac{|S\psi_{\rm block}|^2}{|\psi_{\rm block}|^2}
+ \le t\left(\frac12+\frac{ab}{a+b}\right)
+ \le \frac12+\frac{a_0b_0}{a_0+b_0}.
+\]
+For $t=0$ or $ab=0$ the exchange term is zero. The second inequality
+uses $t\le1$, $r\ge r_0$, and monotonicity of $xy/(x+y)$ in both
+arguments. Orthogonality proves the upper bound. If $a_0+b_0=0$ all
+blocks have $d=0$.
+
+For attainment when $a_0+b_0>0$, take disjoint $C,D$ of sizes
+$r_0,a_0+b_0$ and uniform weights supported on $D$. Take constant
+coefficients on its $a_0$-sets. When $a_0\ne b_0$, add the conjugate
+component. When $a_0=b_0$, choose the constant real for even $r_0$
+and purely imaginary for odd $r_0$. The resulting real form attains
+equality in \eqref{block} and in both bounds above.
+\end{proof}
+
+\subsection*{Scope}
+The last theorem concerns the pointwise linear-algebra estimate. For
+$p+q>N$ it gives the same constant as for bidegree $(N-q,N-p)$.
+No further global vanishing statement is asserted here.
+
+\section{Numerical examples}
+We compute the largest eigenvalue by dense symmetric diagonalization.
+Each row is assembled by exchanging one occupied and one unoccupied
+site. All computations use double precision. The companion scripts
+\texttt{examples.py} and \texttt{verify.py} reproduce the results below.
+
+\subsection{Which support determines the global constant?}
+Write $u_s$ for the vector uniform on the first $s$ sites and set
+\[
+ Q(\lambda)=\frac{M-\rho(\lambda)}{\norm{\lambda-e}_2^2},\qquad
+ Q_s=Q(u_s).
+\]
+Table~\ref{tab:global} compares three numerically computed quotients
+with the exact minimum in Theorem~\ref{main}. All three support sizes
+occur. The distinction can be small. At $(12,6)$ the one-site and
+two-site quotients differ by only $0.00363$.
+
+\begin{table}[htbp]
+\centering
+\caption{Spectral quotients and the minimizing support size $s_*$.}
+\label{tab:global}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $k$ & $Q_1$ & $Q_2$ & $Q_{n-1}$ & $C_*$ & $s_*$\\
+\midrule
+6 & 2 & 1.126599 & 0.985844 & 0.765148 & 0.765148 & 5\\
+6 & 3 & 1.267423 & 1.183013 & 1.721584 & 1.183013 & 2\\
+10& 4 & 1.754970 & 1.718566 & 1.732163 & 1.718566 & 2\\
+12& 6 & 2.108741 & 2.112372 & 3.203063 & 2.108741 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $(n,k)=(6,2)$, vary the weights continuously along
+\[
+ \lambda_s(t)=\frac{(\one_s,t\one_{6-s})}{\sqrt{s+(6-s)t^2}},
+ \qquad s\in\{1,2,5\},\qquad 0\le t<1 .
+\]
+All three paths end at $e$. Figure~\ref{fig:paths} shows that the
+five-site starting point attains $C_*$, whereas all three quotients
+approach the same local coefficient $64/45$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=5.8cm,xmin=0,xmax=1,
+ymin=.7,ymax=1.6,ytick={.8,1,1.2,1.4,1.6},xlabel={$t$},
+ylabel={$Q(\lambda_s(t))$},axis lines=left,tick label style={font=\small},
+grid=major,grid style={black!10},legend style={draw=none,font=\small,
+at={(.98,.08)},anchor=south east},legend columns=3]
+\addplot[blue!75!black,thick,mark=none] coordinates {(0.000,1.12659863) (0.025,1.16331707) (0.050,1.19842919) (0.075,1.23163236) (0.100,1.26268401) (0.125,1.29140821) (0.150,1.31769704) (0.175,1.34150734) (0.200,1.36285380) (0.225,1.38179966) (0.250,1.39844643) (0.275,1.41292351) (0.300,1.42537863) (0.325,1.43596956) (0.350,1.44485736) (0.375,1.45220116) (0.400,1.45815426) (0.425,1.46286161) (0.450,1.46645818) (0.475,1.46906814) (0.500,1.47080463) (0.525,1.47176994) (0.550,1.47205602) (0.575,1.47174507) (0.600,1.47091034) (0.625,1.46961684) (0.650,1.46792222) (0.675,1.46587742) (0.700,1.46352747) (0.725,1.46091208) (0.750,1.45806628) (0.775,1.45502096) (0.800,1.45180336) (0.825,1.44843746) (0.850,1.44494444) (0.875,1.44134297) (0.900,1.43764950) (0.925,1.43387858) (0.950,1.43004306) (0.975,1.42615426) (1.000,1.42222222)};
+\addplot[red!85!black,dashed,thick,mark=none] coordinates {(0.000,0.98584392) (0.025,1.04888350) (0.050,1.10284680) (0.075,1.14821925) (0.100,1.18636209) (0.125,1.21874289) (0.150,1.24658633) (0.175,1.27081471) (0.200,1.29209769) (0.225,1.31092009) (0.250,1.32763834) (0.275,1.34252125) (0.300,1.35577792) (0.325,1.36757643) (0.350,1.37805620) (0.375,1.38733628) (0.400,1.39552072) (0.425,1.40270226) (0.450,1.40896477) (0.475,1.41438482) (0.500,1.41903286) (0.525,1.42297394) (0.550,1.42626830) (0.575,1.42897176) (0.600,1.43113606) (0.625,1.43280911) (0.650,1.43403522) (0.675,1.43485534) (0.700,1.43530725) (0.725,1.43542573) (0.750,1.43524279) (0.775,1.43478781) (0.800,1.43408775) (0.825,1.43316729) (0.850,1.43204901) (0.875,1.43075354) (0.900,1.42929972) (0.925,1.42770473) (0.950,1.42598420) (0.975,1.42415238) (1.000,1.42222222)};
+\addplot[ink,densely dotted,thick,mark=none] coordinates {(0.000,0.76514837) (0.025,0.80477306) (0.050,0.84329939) (0.075,0.88048973) (0.100,0.91615736) (0.125,0.95016879) (0.150,0.98244194) (0.175,1.01294100) (0.200,1.04166936) (0.225,1.06866163) (0.250,1.09397580) (0.275,1.11768609) (0.300,1.13987688) (0.325,1.16063788) (0.350,1.18006037) (0.375,1.19823447) (0.400,1.21524731) (0.425,1.23118175) (0.450,1.24611573) (0.475,1.26012189) (0.500,1.27326748) (0.525,1.28561452) (0.550,1.29721999) (0.575,1.30813609) (0.600,1.31841063) (0.625,1.32808733) (0.650,1.33720617) (0.675,1.34580371) (0.700,1.35391344) (0.725,1.36156600) (0.750,1.36878952) (0.775,1.37560982) (0.800,1.38205065) (0.825,1.38813386) (0.850,1.39387964) (0.875,1.39930663) (0.900,1.40443209) (0.925,1.40927202) (0.950,1.41384129) (0.975,1.41815372) (1.000,1.42222222)};
+\legend{$s=1$,$s=2$,$s=5$}
+\end{axis}
+\end{tikzpicture}
+\caption{Quotients along three paths to the uniform vector. Each curve
+uses 40 equally spaced evaluations on $[0,1)$ and the theoretical limit
+at $t=1$, where the quotient itself is undefined.}
+\label{fig:paths}
+\end{figure}
+
+\subsection{Local convergence}
+Take $(n,k)=(6,2)$ and $v=(1,-1,0,0,0,0)/\sqrt2$. To estimate
+the coefficient in Theorem~\ref{local}, put $\lambda(h)=e\cos h+v\sin h$
+and compute
+\[
+ D(h)=\frac{2M-\rho(\lambda(h))-\rho(\lambda(-h))}{2h^2},
+ \qquad E(h)=|D(h)-64/45|.
+\]
+Analyticity of the simple top eigenvalue makes the centered error
+$O(h^2)$, since odd powers cancel. Table~\ref{tab:local} shows the
+expected fourfold reduction in error as the step is halved.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence of the centered estimate to $64/45=1.42222\ldots$.}
+\label{tab:local}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$h$ & $D(h)$ & $E(h)$ & $E(2h)/E(h)$\\
+\midrule
+0.2000 & 1.38050691 & $4.1715\times10^{-2}$ & ---\\
+0.1000 & 1.41213191 & $1.0090\times10^{-2}$ & 4.1342\\
+0.0500 & 1.41971909 & $2.5031\times10^{-3}$ & 4.0311\\
+0.0250 & 1.42159763 & $6.2459\times10^{-4}$ & 4.0076\\
+0.0125 & 1.42206615 & $1.5607\times10^{-4}$ & 4.0019\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dependence on the ambient dimension}
+For fixed bidegree $(2,3)$, decreasing the dimension $N$ forces more
+double sites. Table~\ref{tab:forms} evaluates the equality examples of
+Theorem~\ref{forms} by applying the exterior action directly to the
+basis coefficients, independently of \eqref{block}. The last two rows
+test the single-type case and the vanishing action in top degree.
+
+\begin{table}[htbp]
+\centering
+\caption{The sharp constant and the computed squared norm ratio.}
+\label{tab:forms}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $(p,q)$ & $r_0$ & $K$ & $|S\psi|^2/(|S|^2|\psi|^2)$\\
+\midrule
+5 & $(2,3)$ & 0 & $17/10$ & 1.700000\\
+4 & $(2,3)$ & 1 & $7/6$ & 1.166667\\
+3 & $(2,3)$ & 2 & $1/2$ & 0.500000\\
+4 & $(3,3)$ & 2 & $1$ & 1.000000\\
+4 & $(4,4)$ & 4 & $0$ & 0.000000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+OpenAI's ChatGPT assisted with developing the proofs, drafting and
+editing the manuscript, searching the literature, and writing and running
+the numerical checks. This discussion draft has not been independently
+reviewed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{MO} J. Nienhaus, \emph{On the largest Eigenvalue of a certain
+\lq\lq graph Laplacian''}, Question 2, \href{https://mathoverflow.net/q/501495}{MathOverflow 501495} (2025).
+\bibitem{TVS} F. Tennie, V. Vedral and C. Schilling,
+\emph{Universal upper bounds on the Bose-Einstein condensate and the Hubbard star},
+\href{https://doi.org/10.1103/PhysRevB.96.064502}{Phys. Rev. B \textbf{96}, 064502} (2017).
+\bibitem{B} K. Broder, J. Nienhaus, P. Petersen, J. Stanfield and M. Wink,
+\emph{Vanishing theorems for Hodge numbers and the Calabi curvature operator},
+\href{https://arxiv.org/abs/2503.06870v3}{arXiv:2503.06870v3} (2025).
+\end{thebibliography}
+\endgroup
+\end{document}
+
